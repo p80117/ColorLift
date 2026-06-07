@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>記帳 · Notion</title>
+
+    <meta name="theme-color" content="#0f1115" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="記帳" />
+
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="app">
+        <!-- 本月統計 -->
+        <section class="summary" id="summary">
+            <div class="summary-row">
+                <div class="stat">
+                    <span class="stat-label">本月支出</span>
+                    <span class="stat-value expense" id="sumExpense">—</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">本月收入</span>
+                    <span class="stat-value income" id="sumIncome">—</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">結餘</span>
+                    <span class="stat-value" id="sumBalance">—</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 收入 / 支出 切換 -->
+        <div class="type-toggle" id="typeToggle">
+            <button class="type-btn active" data-type="支出">支出</button>
+            <button class="type-btn" data-type="收入">收入</button>
+        </div>
+
+        <!-- 金額顯示 -->
+        <div class="amount-display">
+            <span class="currency">$</span>
+            <span class="amount" id="amount">0</span>
+        </div>
+
+        <!-- 分類 -->
+        <div class="field">
+            <label class="field-label">分類</label>
+            <div class="chips" id="categories"></div>
+        </div>
+
+        <!-- 日期 + 付款方式 -->
+        <div class="field-row">
+            <div class="field">
+                <label class="field-label" for="date">日期</label>
+                <input type="date" id="date" />
+            </div>
+            <div class="field">
+                <label class="field-label" for="payment">付款方式</label>
+                <select id="payment"></select>
+            </div>
+        </div>
+
+        <!-- 備註 -->
+        <div class="field">
+            <label class="field-label" for="note">備註</label>
+            <input type="text" id="note" placeholder="買了什麼…（可留空）" maxlength="100" />
+        </div>
+
+        <!-- 數字鍵盤 -->
+        <div class="keypad" id="keypad">
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key=".">.</button>
+            <button data-key="0">0</button>
+            <button data-key="del" class="del">⌫</button>
+        </div>
+
+        <button class="submit-btn" id="submit">儲存到 Notion</button>
+
+        <!-- 最近記錄 -->
+        <section class="recent">
+            <h2 class="recent-title">最近記錄</h2>
+            <ul class="recent-list" id="recentList">
+                <li class="recent-empty">尚無資料</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- 提示訊息 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

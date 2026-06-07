@@ -1,0 +1,11 @@
+{
+  "name": "notion-expense-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iPhone 記帳 PWA，將支出/收入寫入 Notion 資料庫。",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  }
+}
